@@ -1,0 +1,93 @@
+# angle-metal-host
+
+[![License](https://img.shields.io/badge/license-BSD--3--Clause-blue.svg)](LICENSE)
+[![Platform](https://img.shields.io/badge/platform-macOS%2012%2B-orange)]()
+[![Graphics](https://img.shields.io/badge/graphics-Metal-important)]()
+
+> High-performance GLES-to-Metal rendering service for Android virtual machines on Apple Silicon.
+
+[简体中文](#简体中文)
+
+`angle-metal-host` is a groundbreaking open-source project that unlocks **true native-level Android graphics performance on Apple Silicon Macs**. By leveraging the official [ANGLE](https://github.com/google/angle) project with its production-grade Metal backend, it provides a secure, efficient, and standards-compliant pathway for Android applications — especially demanding 3D games — to render flawlessly in virtualized environments.
+
+Unlike traditional emulators that rely on inefficient protocol stacks (e.g., SPICE/VirGL), this service establishes a **direct, low-latency IPC channel** between the Android guest and macOS host, enabling frame-accurate synchronization and full GLES 3.1+ support.
+
+Built to power next-generation Android runtime solutions like **AOSP-HVF**, it represents a paradigm shift: from "emulation" to **native acceleration**.
+
+---
+
+## 🌍 Vision & Mission
+
+### 🎯 Grand Goal
+> **Make Android run on macOS with the same graphical fidelity, performance, and compatibility as on a physical device — without compromise.**
+
+We believe developers and users deserve:
+- Seamless testing of Android apps on Mac
+- High-FPS gaming in virtualized environments
+- Enterprise-grade security without sacrificing UX
+- An open foundation for innovation in cross-platform mobile runtime
+
+This project is not just a renderer — it’s the **missing link** between Android’s ecosystem and Apple’s silicon future.
+
+---
+
+## 💡 Business & Technical Value
+
+| Stakeholder          | Value Delivered                                                                 |
+|----------------------|---------------------------------------------------------------------------------|
+| **App Developers**   | Test Android apps on M-series Macs with real GPU performance, no cloud dependency |
+| **Game Studios**     | Run and debug high-end Android games locally during development                 |
+| **Enterprise IT**    | Securely sandbox Android workloads on macOS with hardware-accelerated graphics   |
+| **Open Source Community** | A reusable, standards-based graphics bridge built on ANGLE — no vendor lock-in |
+| **Cloud Gaming Providers** | Foundation for hybrid local/cloud rendering architectures                    |
+
+By decoupling **virtualization** (AOSP-HVF) from **rendering** (this service), we enable modular, scalable, and auditable Android runtime stacks.
+
+---
+
+## 🔧 How It Works
+
+Android Guest (AOSP-HVF)
+↓
+egl-stub.so → Serializes GLES commands
+↓
+Unix Domain Socket (/tmp/angle_*.sock)
+↓
+angle-metal-host ← Listens & decodes
+↓
+Official ANGLE (Metal Backend)
+↓
+CAMetalLayer / Offscreen Texture
+↓
+Electron / SwiftUI / Custom UI
+
+
+- ✅ Full GLES 2.0 / 3.0 / 3.1 + key extensions  
+- ✅ Synchronous `eglSwapBuffers` semantics  
+- ✅ Zero-copy rendering via Metal  
+- ✅ No QEMU, no SPICE, no VirGL  
+
+---
+
+## 🚀 Get Started
+
+```bash
+git clone --recursive https://github.com/yourname/angle-metal-host.git
+cd angle-metal-host
+./scripts/build_angle_metal.sh
+swift build -c release
+./.build/release/angle-metal-host --socket /tmp/angle_123.sock
+Requires a compatible Android VM (e.g., AOSP-HVF) with egl-stub injection.
+
+📜 License
+BSD 3-Clause License.
+
+Includes code from ANGLE, also BSD-licensed.
+
+🙏 Join the Future of Android on macOS
+This is more than a tool — it’s a movement toward open, performant, and secure mobile virtualization on Apple platforms.
+
+We welcome contributors, testers, and visionaries.
+
+Let’s build the Android runtime that Apple never shipped — together.
+
